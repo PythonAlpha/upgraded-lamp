@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="gilded">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ADEPTUS CUSTODES — The Golden Legion</title>
+<meta name="description" content="Infinite Imperial war archive of the Adeptus Custodes. A fan-made Warhammer 40,000 project.">
+<meta name="theme-color" content="#080706">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Ccircle r='44' fill='%23080706' stroke='%23c9a24a' stroke-width='4'/%3E%3Cpath d='M0 -30 L9 -6 L34 -10 L14 6 L22 30 L0 16 L-22 30 L-14 6 L-34 -10 L-9 -6Z' fill='%23c9a24a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- shared gradients and filters used by every generated plate -->
+<svg class="defs" aria-hidden="true" focusable="false"><defs>
+  <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e5ae"/><stop offset=".28" stop-color="#d4aa4a"/><stop offset=".55" stop-color="#9c7728"/><stop offset=".78" stop-color="#d9b65c"/><stop offset="1" stop-color="#6e5018"/></linearGradient>
+  <linearGradient id="gGoldD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b58d36"/><stop offset=".5" stop-color="#6d5019"/><stop offset="1" stop-color="#2f220a"/></linearGradient>
+  <linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6c6e72"/><stop offset=".45" stop-color="#d7d9dc"/><stop offset="1" stop-color="#55575b"/></linearGradient>
+  <linearGradient id="gFog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0000"/><stop offset="1" stop-color="#050403"/></linearGradient>
+  <radialGradient id="gVig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#0000"/><stop offset="1" stop-color="#000c"/></radialGradient>
+  <radialGradient id="gGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient>
+  <filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs></svg>
+
+<header class="hdr">
+  <a class="brand" href="#/" aria-label="Adeptus Custodes — Command">
+    <svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="44" fill="none" stroke="#c9a24a" stroke-width="3"/><path d="M0 -30 L9 -6 L34 -10 L14 6 L22 30 L0 16 L-22 30 L-14 6 L-34 -10 L-9 -6Z" fill="url(#gGold)"/></svg>
+    <span><b>ADEPTUS CUSTODES</b><small>THE GOLDEN LEGION</small></span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Primary">
+    <a href="#/" data-r="">COMMAND</a>
+    <a href="#/personnel" data-r="personnel">PERSONNEL</a>
+    <a href="#/formations" data-r="formations">FORMATIONS</a>
+    <a href="#/armoury" data-r="armoury">ARMOURY</a>
+    <a href="#/dreadnoughts" data-r="dreadnoughts">DREADNOUGHTS</a>
+    <a href="#/stories" data-r="stories">STORIES</a>
+    <a href="#/archive" data-r="archive">ARCHIVE</a>
+  </nav>
+  <div class="tools">
+    <button class="ibtn" id="bSearch" aria-label="Search personnel"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg><span class="t">SEARCH</span></button>
+    <a class="ibtn" href="#/me" data-r="me" aria-label="My profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 5-7 8-7s7 2 8 7"/></svg><span class="t">MY PROFILE</span></a>
+    <button class="ibtn" id="bSet" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
+    <button class="ibtn burger" id="bMenu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<div class="foot">ADEPTUS CUSTODES is an unofficial, non-commercial fan project. Warhammer 40,000 and the Adeptus Custodes belong to Games Workshop. All personnel in this archive are fictional. Artwork is procedurally drawn in the browser; it is illustration, not photography.</div>
+
+<!-- search -->
+<div class="sheet" id="sSearch" role="dialog" aria-modal="true" aria-label="Personnel search">
+  <div class="box">
+    <h2>PERSONNEL SEARCH <button class="ibtn" data-close aria-label="Close search">✕</button></h2>
+    <div class="srow2">
+      <input class="sinput" id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Name, profile ID, rank, host, weapon…" aria-label="Search text">
+      <select id="qc" aria-label="Search category">
+        <option value="all">All fields</option><option value="name">Name</option><option value="id">Profile ID</option><option value="rank">Rank</option><option value="host">Shield Host</option><option value="formation">Formation</option><option value="weapon">Weapon</option><option value="armour">Armour type</option><option value="dread">Dreadnought type</option>
+      </select>
+    </div>
+    <div class="results" id="qres"></div>
+  </div>
+</div>
+
+<!-- settings -->
+<div class="sheet" id="sSet" role="dialog" aria-modal="true" aria-label="Settings">
+  <div class="box">
+    <h2>SETTINGS <button class="ibtn" data-close aria-label="Close settings">✕</button></h2>
+    <div class="opt"><div>Performance mode<small>Removes blur, fog and particles. Best for older phones.</small></div><input class="sw" type="checkbox" id="oPerf" aria-label="Performance mode"></div>
+    <div class="opt"><div>Reduce motion<small>Stops all animation, including the motion records.</small></div><input class="sw" type="checkbox" id="oRm" aria-label="Reduce motion"></div>
+    <div class="opt"><div>Colour theme<small>Changes the accent metal.</small></div><select id="oTheme" class="sinput" style="width:auto;font-family:inherit"><option value="gilded">Auramite gold</option><option value="sable">Silver</option><option value="crimson">Crimson</option></select></div>
+    <div class="note" style="margin-top:14px">Everything you create here is saved only in this browser. Nothing is synchronised to other devices.</div>
+    <div class="cta" style="margin-top:0">
+      <button class="btn sm" id="bExp">EXPORT DATA</button>
+      <button class="btn sm" id="bImp">IMPORT DATA</button>
+      <button class="btn sm danger" id="bReset">ERASE LOCAL DATA</button>
+      <input type="file" id="fImp" accept="application/json" hidden>
+    </div>
+  </div>
+</div>
+
+<!-- comments -->
+<div class="sheet" id="sCom" role="dialog" aria-modal="true" aria-label="Comments">
+  <div class="box">
+    <h2>COMMENTS <button class="ibtn" data-close aria-label="Close comments">✕</button></h2>
+    <div id="comList"></div>
+    <div class="field" style="margin-top:14px"><label for="comIn">YOUR COMMENT</label><textarea id="comIn" maxlength="400"></textarea></div>
+    <button class="btn sm solid" id="comGo">POST COMMENT</button>
+  </div>
+</div>
+
+<!-- lightbox -->
+<div class="ov" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><button class="ibtn" data-close style="position:absolute;right:12px;top:12px;z-index:3" aria-label="Close image">✕</button><div id="lbIn" style="position:absolute;inset:50px 12px 12px"></div></div>
+
+<!-- story viewer -->
+<div class="ov" id="story" role="dialog" aria-modal="true" aria-label="Story viewer">
+  <div class="st">
+    <div class="bars" id="sBars"></div>
+    <div class="shd"><div class="av pw" id="sAv"></div><div><b id="sName"></b><small id="sMeta"></small></div><button data-close aria-label="Close story">✕</button></div>
+    <div class="body" id="sBody"></div>
+    <button class="zone l" id="sPrev" aria-label="Previous story"></button><button class="zone r" id="sNext" aria-label="Next story"></button>
+    <div class="cap"><span class="tag" id="sCat"></span><p id="sCap" style="margin-top:6px"></p><p class="mono muted" id="sTs" style="margin-top:6px"></p></div>
+  </div>
+</div>
+
+<!-- motion record viewer -->
+<div class="ov" id="reel" role="dialog" aria-modal="true" aria-label="Motion record viewer">
+  <div class="rv">
+    <div class="rtop"><div><b class="disp" id="rTitle"></b><div class="mono muted" id="rSub"></div></div><button class="ibtn" data-close aria-label="Close motion record">✕</button></div>
+    <div class="rmain pw" id="rMain"></div>
+    <div class="rbar"><button class="btn sm" id="rPlay">PLAY</button><button class="btn sm ghost" id="rRestart">RESTART</button><div class="prog" id="rProg" role="progressbar" aria-label="Playback position"><b></b></div><span class="mono muted" id="rTime">0:00</span></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
