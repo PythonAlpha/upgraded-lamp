@@ -1,0 +1,9 @@
+{
+  "_note": "Optional. Add URLs or relative paths of images you are licensed to use. If 'custodians' is non-empty, personnel plates use those images (chosen by profile index) instead of the built-in illustrations. A failed image falls back to the illustration automatically.",
+  "custodians": [],
+  "environments": [],
+  "weapons": [],
+  "dreadnoughts": [],
+  "formations": [],
+  "videos": []
+}
